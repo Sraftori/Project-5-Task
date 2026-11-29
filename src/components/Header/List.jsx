@@ -1,22 +1,29 @@
-function List() {
+
+
+
+import { Fragment } from "react";
+
+function List({recipes}) {
     return (
-        <>
+        
         <ul className="grid">
-        <li>
+            {recipes.map((recipe) => (
+            <Fragment key={recipe.id}>
+            <li>
           <article className="card">
             <div className="card-media">
-              <img src="https://cdn.dummyjson.com/recipe-images/1.webp" alt="Classic Margherita Pizza" />
-              <span className="badge">Italian</span>
+              <img src={recipe.image} alt={recipe.name} />
+              <span className="badge">{recipe.cuisine}</span>
             </div>
             <div className="card-body">
-              <h2 className="card-title">Classic Margherita Pizza</h2>
+              <h2 className="card-title">{recipe.name}</h2>
               <p className="meta"><span>⏱ 40 min</span><span>🔥 300 kcal</span></p>
               <p className="meta"><span>⭐ 4.6 (98)</span><span>Easy</span></p>
               <button className="btn btn-outline" type="button">View recipe</button>
             </div>
           </article>
         </li>
-        <li>
+        <li key={recipe.id}>
           <article className="card">
             <div className="card-media">
               <img src="https://cdn.dummyjson.com/recipe-images/2.webp" alt="Vegetarian Stir-Fry" />
@@ -30,7 +37,7 @@ function List() {
             </div>
           </article>
         </li>
-        <li>
+        <li key={recipe.id}>
           <article className="card">
             <div className="card-media">
               <img src="https://cdn.dummyjson.com/recipe-images/3.webp" alt="Chocolate Chip Cookies" />
@@ -44,8 +51,10 @@ function List() {
             </div>
           </article>
         </li>
+        </Fragment>
+    ))}
+        
       </ul>
-        </>
-    )
+    );
 }
 export default List
